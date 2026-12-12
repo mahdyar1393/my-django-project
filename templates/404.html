@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block title %}Not found{% endblock %}
+
+{% block body %}
+<div class="alert alert-warning">
+    Meal not found. The page you requested does not exist.
+</div>
+<a class="btn" href="{% url 'index' %}">Back to Home</a>
+{% endblock %}

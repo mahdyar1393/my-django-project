@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}Delete Meal{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <h1 class="h4 mb-3">Delete Meal</h1>
+                <p>Are you sure you want to delete <strong>{{ meal.name }}</strong> on {{ meal.date }}?</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Yes, delete</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'meal_detail' meal.id %}">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

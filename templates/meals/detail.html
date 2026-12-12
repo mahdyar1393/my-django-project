@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ meal.name }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h3">{{ meal.name }}</h1>
+                {% if meal.is_available %}
+                    <span class="badge bg-success">Available</span>
+                {% else %}
+                    <span class="badge bg-danger">Sold Out</span>
+                {% endif %}
+                <p class="mt-3">{{ meal.description }}</p>
+                        <p class="mb-1">
+          <a style="color: black;"
+            href="https://www.google.com/search?q={{ meal.description|urlencode }}"
+            target="_blank"
+          >
+            Search on Google
+          </a>
+        </p>
+                <ul class="list-unstyled">
+                    <li><strong>Price:</strong> ${{ meal.price }}</li>
+                    <li><strong>Quantity left:</strong> {{ meal.quantity }}</li>
+                    <li><strong>Date:</strong> {{ meal.date }}</li>
+                    <li><strong>Created by:</strong> {{ meal.created_by.username }}</li>
+                    <li><strong>Orders:</strong> {{ meal.order_count }}</li>
+                </ul>
+
+                {% if user.is_authenticated %}
+                    {% if past_date %}
+                        <div class="alert alert-warning">Invalid date. You cannot order a meal from a past date.</div>
+                    {% elif already_ordered %}
+                        <div class="alert alert-info">You already ordered food for this date.</div>
+                        <button class="btn btn-secondary" disabled>Order Now</button>
+                    {% elif not meal.is_available %}
+                        <div class="alert alert-danger">This meal is sold out.</div>
+                        <button class="btn btn-secondary" disabled>Order Now</button>
+                    {% else %}
+                        <form method="post" action="{% url 'place_order' meal.id %}">
+                            {% csrf_token %}
+                            <button class="btn" type="submit">Order Now</button>
+                        </form>
+                    {% endif %}
+
+                    {% if meal.created_by == user %}
+                        <div class="mt-3">
+                            <a class="btn" href="{% url 'edit_meal' meal.id %}">Edit</a>
+                            <a class="btn" href="{% url 'delete_meal' meal.id %}">Delete</a>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="alert alert-secondary">Please <a href="{% url 'login' %}">login</a> to place an order.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

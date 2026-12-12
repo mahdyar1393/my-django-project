@@ -1,0 +1,40 @@
+body {
+  font-family: "Vazirmatn", sans-serif;
+  background-color: #ffffff;
+  color: darkgoldenrod;
+  background-image: radial-gradient(
+    rgba(218, 172, 113, 0.918) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+.navbar-brand {
+  letter-spacing: 0.3px;
+}
+
+.card {
+  border: none;
+  padding: 10px 10px;
+  background-color: rgba(226, 207, 181, 0.918);
+  color: rgb(0, 0, 0);
+}
+.card-footer {
+  background-color: rgba(226, 207, 181, 0.945);
+}
+
+.form-control {
+  border-radius: 0.4rem;
+}
+.card-body {
+  padding: 0cap;
+}
+.navbar {
+  background-color: burlywood;
+}
+.btn {
+  background-color: burlywood;
+}
+.btn:hover {
+  background-color: burlywood;
+}

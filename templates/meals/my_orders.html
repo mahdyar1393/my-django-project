@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block body %}
+<h1 class="mb-3">My Orders</h1>
+<p class="mb-4"><strong>Total spent:</strong> ${{ total }}</p>
+
+{% if orders %}
+    <div class="row g-3">
+        {% for order in orders %}
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ order.meal.name }}</h5>
+                        {% if order.status == "Pending" %}
+                            <span class="badge bg-warning text-dark">{{ order.status }}</span>
+                        {% elif order.status == "Preparing" %}
+                            <span class="badge bg-info text-dark">{{ order.status }}</span>
+                        {% elif order.status == "Ready" %}
+                            <span class="badge bg-primary">{{ order.status }}</span>
+                        {% else %}
+                            <span class="badge bg-success">{{ order.status }}</span>
+                        {% endif %}
+                        <p class="mt-2 mb-1"><strong>Date:</strong> {{ order.meal.date }}</p>
+                        <p class="mb-1"><strong>Price:</strong> ${{ order.meal.price }}</p>
+                        <p class="mb-3"><strong>Ordered at:</strong> {{ order.created_at }}</p>
+                        {% if order.can_cancel %}
+                            <form method="post" action="{% url 'cancel_order' order.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-danger btn-sm" type="submit">Cancel</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">You have not placed any orders yet.</div>
+{% endif %}
+{% endblock %}
