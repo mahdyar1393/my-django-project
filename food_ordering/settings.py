@@ -28,7 +28,11 @@ SECRET_KEY = 'django-insecure-i!xlj(!l!c&1k+q@gl#s@$d$si8a7%m2bv2%wnzzz3&t4h+%7o
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['*', 'localhost', '127.0.0.1' ,    'whitenoise.middleware.WhiteNoiseMiddleware',
+]
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
 
 
 # Application definition
